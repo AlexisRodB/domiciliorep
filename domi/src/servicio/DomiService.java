@@ -12,13 +12,8 @@ import modelo.Pedido;
 import modelo.Repartidor;
 import modelo.TipoRepartidor;
 
-/**
- * Reglas de negocio de Domi. No lee del teclado ni imprime nada: recibe datos, decide y devuelve resultados.
- * Cada tipo de repartidor sabe cotizar; este servicio solo les pregunta y nunca pregunta "¿de qué tipo eres?".
- */
 public final class DomiService {
 
-    /** Recargo del modo lluvia, en porcentaje. */
     private static final long RECARGO_LLUVIA_PORCENTAJE = 20;
 
     private final Map<String, Cliente> clientes = new LinkedHashMap<>(); // cédula → cliente
@@ -64,7 +59,6 @@ public final class DomiService {
         return cliente;
     }
 
-    /** Un valor nulo significa "dejar como está". La cédula no se puede editar: es la identidad del cliente. */
     public Cliente editarCliente(String cedula, String telefono, String barrio, String direccion) {
         Cliente cliente = buscarCliente(cedula);
         String nuevoTelefono = telefono != null ? telefono : cliente.getTelefono();
@@ -124,12 +118,6 @@ public final class DomiService {
 
     // ===================== Pedidos =====================
 
-    /**
-     * Cotiza con todos los repartidores que pueden llevar el pedido, elige al mejor según la estrategia
-     * de asignación, crea el pedido EN_CAMINO y deja al repartidor no disponible.
-     *
-     * @throws IllegalStateException si ningún repartidor puede llevarlo (el pedido no se crea)
-     */
     public ResultadoPedido crearPedido(String cedula, String descripcion, boolean grande) {
         Cliente cliente = buscarCliente(cedula);
         double km = cobertura.distanciaKm(cliente.getBarrio());
@@ -145,19 +133,16 @@ public final class DomiService {
         Pedido pedido = new Pedido(siguienteNumeroPedido, cliente, descripcion, grande,
                 km, repartidor, ganadora.costo(), ganadora.minutos());
 
-        // Todo lo que podía fallar ya pasó: ahora sí se modifica el estado del sistema.
         siguienteNumeroPedido++;
         repartidor.setDisponible(false);
         pedidos.add(pedido);
         return new ResultadoPedido(pedido, cotizaciones);
     }
 
-    /** Verifica que el pedido exista y esté EN_CAMINO, antes de pedir la calificación al cliente. */
     public void verificarPuedeEntregarse(int numero) {
         buscarPedido(numero).verificarPuedePasarA(EstadoPedido.ENTREGADO);
     }
 
-    /** Entrega el pedido, registra la calificación del cliente y libera al repartidor. */
     public Pedido entregarPedido(int numero, int calificacion) {
         Pedido pedido = buscarPedido(numero);
         pedido.verificarPuedePasarA(EstadoPedido.ENTREGADO);
@@ -188,7 +173,6 @@ public final class DomiService {
 
     // ===================== Modo lluvia =====================
 
-    /** Activa o desactiva el modo lluvia y devuelve el nuevo estado. */
     public boolean alternarModoLluvia() {
         modoLluvia = !modoLluvia;
         return modoLluvia;
@@ -228,15 +212,10 @@ public final class DomiService {
 
     // ===================== Apoyo =====================
 
-    /** Barrios con cobertura, para mostrarlos al operador. */
     public List<String> listarBarrios() {
         return List.copyOf(cobertura.listar());
     }
 
-    /**
-     * Le pregunta a cada repartidor disponible si puede llevar el pedido y, de ser así, cuánto cobra
-     * y cuánto demora. Aquí NO hay ningún "si es bici... si es moto...": eso es polimorfismo.
-     */
     private List<Cotizacion> cotizar(double km, boolean grande) {
         List<Cotizacion> cotizaciones = new ArrayList<>();
         for (Repartidor repartidor : repartidores) {
@@ -252,7 +231,6 @@ public final class DomiService {
         return repartidor.isDisponible() && (!modoLluvia || repartidor.soportaLluvia());
     }
 
-    /** Aritmética entera para evitar errores de redondeo con decimales (4.500 + 20 % = 5.400). */
     private long aplicarRecargoDeLluvia(long costo) {
         if (!modoLluvia) {
             return costo;

@@ -1,6 +1,5 @@
 package modelo;
 
-/** Dron de reparto: rápido y económico, pero de corto alcance, sin pedidos grandes y sin lluvia. */
 public class Dron extends Repartidor {
 
     private static final long TARIFA_BASE = 4_000;

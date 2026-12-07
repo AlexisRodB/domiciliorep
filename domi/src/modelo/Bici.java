@@ -1,6 +1,5 @@
 package modelo;
 
-/** Repartidor en bicicleta: barata, lenta, corta distancia, sin pedidos grandes y sin lluvia. */
 public class Bici extends Repartidor {
 
     private static final long TARIFA_BASE = 2_000;

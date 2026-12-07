@@ -1,6 +1,5 @@
 package modelo;
 
-/** Repartidor en moto: punto medio entre costo y velocidad; no lleva pedidos grandes. */
 public class Moto extends Repartidor {
 
     private static final long TARIFA_BASE = 3_000;

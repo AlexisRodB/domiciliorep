@@ -8,10 +8,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 
-/**
- * Zona de cobertura de Domi: qué barrios se atienden y a cuántos km del local están.
- * El operador nunca escribe kilómetros: salen de aquí.
- */
 public class CoberturaBarrios {
 
     private final Set<String> barrios = new HashSet<>();
@@ -26,12 +22,6 @@ public class CoberturaBarrios {
         distanciasKm.put(nombre, km);
     }
 
-    /**
-     * Devuelve el nombre oficial del barrio sin importar mayúsculas ni tildes
-     * ("usaquen" → "Usaquén").
-     *
-     * @throws IllegalArgumentException si el barrio no tiene cobertura
-     */
     public String resolver(String texto) {
         if (texto == null || texto.isBlank()) {
             throw new IllegalArgumentException("El campo «barrio» no puede estar vacío.");
@@ -45,7 +35,6 @@ public class CoberturaBarrios {
         throw new IllegalArgumentException("Sin cobertura: Domi no entrega en «" + texto.strip() + "».");
     }
 
-    /** Distancia en km desde el local de Chapinero. Recibe el nombre oficial del barrio. */
     public double distanciaKm(String barrio) {
         Double km = distanciasKm.get(barrio);
         if (km == null) {
@@ -54,7 +43,6 @@ public class CoberturaBarrios {
         return km;
     }
 
-    /** Barrios con cobertura, en orden alfabético. */
     public Set<String> listar() {
         return new TreeSet<>(barrios);
     }

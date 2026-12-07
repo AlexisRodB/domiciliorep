@@ -6,7 +6,6 @@ import modelo.EstadoPedido;
 import modelo.Repartidor;
 import modelo.TipoRepartidor;
 
-/** Datos del cierre del día. El servicio los calcula; la terminal solo los muestra. */
 public record ReporteCierre(
         int totalPedidos,
         Map<EstadoPedido, Integer> pedidosPorEstado,

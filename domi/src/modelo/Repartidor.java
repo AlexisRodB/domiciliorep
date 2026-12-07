@@ -1,10 +1,6 @@
 package modelo;
 
-/**
- * Repartidor de Domi. Es abstracta porque "un repartidor a secas" no existe:
- * cada tipo concreto (bici, moto, carro, dron...) sabe cotizar a su manera.
- * El servicio solo le pregunta a cada uno; nunca pregunta "¿de qué tipo eres?".
- */
+
 public abstract class Repartidor implements Calificable {
 
     private final String codigo;
@@ -20,32 +16,25 @@ public abstract class Repartidor implements Calificable {
 
     // ---------- Comportamiento propio de cada tipo ----------
 
-    /** Tipo de este repartidor (para listados y reportes). */
     public abstract TipoRepartidor getTipo();
 
-    /** Costo del domicilio, en pesos, para la cantidad de km indicada. */
     public abstract long calcularCosto(double km);
 
-    /** Tiempo estimado, en minutos, para la cantidad de km indicada. */
     public abstract double calcularTiempo(double km);
 
-    /** Indica si puede llevar un pedido según la distancia y si es grande. */
     public abstract boolean puedeLlevar(double km, boolean grande);
 
-    /** Por defecto todos pueden trabajar con lluvia; los vulnerables lo sobrescriben. */
     public boolean soportaLluvia() {
         return true;
     }
 
     // ---------- Utilidades para las hijas (evitan repetir las fórmulas) ----------
 
-    /** costo = tarifa base + (km × valor por km), redondeado al peso. */
     protected static long costoLineal(long tarifaBase, long valorPorKm, double km) {
         validarKm(km);
         return Math.round(tarifaBase + km * valorPorKm);
     }
 
-    /** minutos = km ÷ velocidad × 60. */
     protected static double minutosPara(double km, double velocidadKmPorHora) {
         validarKm(km);
         return km / velocidadKmPorHora * 60;

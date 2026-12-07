@@ -3,10 +3,6 @@ package app;
 import java.io.PrintStream;
 import java.util.Scanner;
 
-/**
- * Entrada y salida de la terminal. Todo se lee como texto con nextLine() (evita la trampa del buffer
- * del Scanner) y se convierte a número solo cuando hace falta.
- */
 class Consola {
 
     private final Scanner scanner;
@@ -22,13 +18,11 @@ class Consola {
         return scanner.nextLine();
     }
 
-    /** Lee un texto; si el operador solo presiona Enter devuelve null (útil para "dejar como está"). */
     String leerTextoOpcional(String mensaje) {
         String texto = leerTexto(mensaje);
         return texto.isBlank() ? null : texto;
     }
 
-    /** @throws IllegalArgumentException con un mensaje claro si lo escrito no es un número entero */
     int leerEntero(String mensaje) {
         String texto = leerTexto(mensaje).strip();
         try {
@@ -38,7 +32,6 @@ class Consola {
         }
     }
 
-    /** Pregunta de sí o no; repite hasta que el operador responda s o n. */
     boolean leerSiNo(String mensaje) {
         while (true) {
             String respuesta = leerTexto(mensaje).strip().toLowerCase();

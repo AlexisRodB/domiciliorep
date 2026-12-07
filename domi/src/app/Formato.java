@@ -3,7 +3,6 @@ package app;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 
-/** Formato de valores para mostrar en terminal al estilo colombiano: $4.400 · 7,2 min · 3,0 km. */
 final class Formato {
 
     private Formato() {

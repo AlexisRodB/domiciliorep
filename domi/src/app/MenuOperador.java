@@ -11,10 +11,6 @@ import servicio.DomiService;
 import servicio.ReporteCierre;
 import servicio.ResultadoPedido;
 
-/**
- * Menú del operador. Pregunta y muestra; las decisiones las toma el servicio.
- * Cada opción se ejecuta dentro de un try/catch: un error se informa y el menú vuelve a empezar.
- */
 class MenuOperador {
 
     private final DomiService servicio;

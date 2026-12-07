@@ -1,6 +1,5 @@
 package modelo;
 
-/** Repartidor en carro: el más caro, pero sin límite de distancia y el único que lleva pedidos grandes. */
 public class Carro extends Repartidor {
 
     private static final long TARIFA_BASE = 5_000;

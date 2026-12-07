@@ -1,9 +1,5 @@
 package modelo;
 
-/**
- * Pedido de Domi. Nace EN_CAMINO y solo puede terminar ENTREGADO o CANCELADO.
- * El número lo asigna el servicio (consecutivo); el pedido solo verifica que sea válido.
- */
 public class Pedido {
 
     private final int numero;

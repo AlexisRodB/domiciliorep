@@ -2,11 +2,6 @@ package modelo;
 
 import java.util.function.BiFunction;
 
-/**
- * Catálogo de tipos de repartidor y su "fábrica".
- * Es el único lugar donde se registra un tipo nuevo: el menú, el servicio y los reportes
- * se alimentan de {@link #values()} y no necesitan cambios cuando aparece un tipo nuevo.
- */
 public enum TipoRepartidor {
     BICI("Bici", Bici::new),
     MOTO("Moto", Moto::new),
@@ -29,7 +24,6 @@ public enum TipoRepartidor {
         return fabrica.apply(codigo, nombre);
     }
 
-    /** Convierte lo que escribió el operador ("moto", "Dron"...) en un tipo. */
     public static TipoRepartidor desdeTexto(String texto) {
         if (texto != null) {
             for (TipoRepartidor tipo : values()) {
